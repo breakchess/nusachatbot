@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusaFlavor - Chatbot Avatar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f9f9f9;
+        }
+
+        header {
+            background: #00796B;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Chatbot Button Styles */
+        #chatbot-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            border: none;
+            background: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        #chatbot-button img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 2px solid white;
+            object-fit: cover;
+        }
+
+        /* Chatbox Styles */
+        #chatbox {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #chatbox header {
+            background: #00796B;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #messages {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            overflow-y: auto;
+            max-height: 200px;
+        }
+
+        #input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        #input-area input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        #input-area button {
+            background: #00796B;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        #input-area button:hover {
+            background: #004D40;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Selamat Datang ke NusaFlavor</h1>
+        <p>Rasai keaslian rasa Nusantara</p>
+    </header>
+
+    <main>
+        <p>Ini adalah laman contoh dengan butang chatbot avatar.</p>
+    </main>
+
+    <!-- Chatbot Avatar Button -->
+    <button id="chatbot-button">
+        <img src="masriavatar.jpg" alt="Chatbot Avatar">
+    </button>
+
+    <!-- Chatbox -->
+    <div id="chatbox">
+        <header>Chat dengan NusaBot</header>
+        <div id="messages">
+            <div><strong>NusaBot:</strong> Hai! Ada apa yang boleh saya bantu?</div>
+        </div>
+        <div id="input-area">
+            <input type="text" id="user-input" placeholder="Taip mesej...">
+            <button id="send-btn">Hantar</button>
+        </div>
+    </div>
+
+    <script>
+        const chatbotButton = document.getElementById('chatbot-button');
+        const chatbox = document.getElementById('chatbox');
+        const sendBtn = document.getElementById('send-btn');
+        const userInput = document.getElementById('user-input');
+        const messages = document.getElementById('messages');
+
+        chatbotButton.addEventListener('click', () => {
+            chatbox.style.display = (chatbox.style.display === 'flex') ? 'none' : 'flex';
+        });
+
+        sendBtn.addEventListener('click', () => {
+            const text = userInput.value.trim();
+            if (text !== "") {
+                messages.innerHTML += `<div><strong>Anda:</strong> ${text}</div>`;
+                userInput.value = "";
+                setTimeout(() => {
+                    messages.innerHTML += `<div><strong>NusaBot:</strong> Ini jawapan automatik.</div>`;
+                    messages.scrollTop = messages.scrollHeight;
+                }, 500);
+            }
+        });
+    </script>
+
+</body>
+</html>
